@@ -76,7 +76,7 @@ Unityでは、当たり判定を利用する移動するゲームオブジェク
 - [Hierarhcy]ビューの[Directional Light]の名前を[Main Light]に変更
 - [Inspector]ビューの[Transform]の右の歯車から[Reset]を選択
 - [Rotation]欄の[X]を[20]、[Y]を[-115]に設定
-- [Intensity]を[0.75]に設定
+- [Intensity]を[1.5]に設定(ムービーでは0.75だが、Unity5で値が変更になった模様)
 
 ### 影の部分の光を設定(Fill Light)
 - [Hierarchy]ビューから[Main Light]を右クリックして[Duplicate]を選択して複製
@@ -84,7 +84,7 @@ Unityでは、当たり判定を利用する移動するゲームオブジェク
 - [Fill Light]を選択
 - [Inspector]ビューで[Transform]の右の歯車から[Reset Rotation]を選択
 - [Transform]の[Rotation]の[X]を[5]、[Y]を[125]に設定
-- これは主要なライトではないので、明るさを調整するために[Intensity]を[0.5]にする
+- これは主要なライトではないので、明るさを調整するために[Intensity]を[1]にする
 - [Color]を選択して、[R]を[128]、[G]と[B]を[192]にする
 
 ### フチの光を設定(Rim Light)
@@ -93,7 +93,7 @@ Unityでは、当たり判定を利用する移動するゲームオブジェク
 - [Hierarchy]ビューから[Rim Light]を選択
 - [Inspector]ビューで[Color]を選択して白にする
 - [Transform]の[Rotation]の[X]を[-15]、[Y]を[65]に設定して、プレイヤーの左側のフチが光るようにする
-- 光を弱めるために[Intensity]を[0.25]に設定
+- 光を弱めるために[Intensity]を[0.5]に設定
 
 ### 光をまとめる
 [Hierarhcy]を見やすく整理するために、3つのライトを1つにまとめる
