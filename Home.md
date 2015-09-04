@@ -1,5 +1,8 @@
-参考URL
+# 参考URL
 http://unity3d.com/jp/learn/tutorials/projects/space-shooter-tutorial
+
+# 成果物
+- １日目
 
 # 手順概要
 - プロジェクトの作成
