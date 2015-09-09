@@ -214,21 +214,21 @@ Boltの当たり判定をカプセルコライダーで作成する。
 ゲームオブジェクトが生成されたらすぐにショット自身が自分の速度を設定するようにしたい。生成後にすぐに呼び出されるハンドラーStartを作成して、初速を設定する。
 - 初速を表す変数speedと、Rigidbodyのインスタンスを保持する変数rigを定義する
 - 以下のコードを{}内に入力する
->|cs|
+```cs
     public float speed;
     Rigidbody rig;
-||<
+```
 - Start関数を定義
 - Rigidbodyのインスタンスをrigに代入
 - rig.velocityに、Z方向(Vector3.forwardで表現できる)にspeedを設定した値を代入する
 - 以上を行うコードが以下なので、上記のコードに続けて入力する
->|cs|
+```cs
     void Start()
     {
         rig = GetComponent<Rigidbody>();
         rig.velocity = Vector3.forward * speed;
     }
-||<
+```
 - すべてを保存して、Unityに切り替える
 - [Hierarchy]ビューから[Bolt]を選択
 - [Inspector]ビューの[Mover]コンポーネントの[Speed]欄に「20」を入力
