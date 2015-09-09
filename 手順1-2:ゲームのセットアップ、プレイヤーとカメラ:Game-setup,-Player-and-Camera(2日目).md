@@ -134,4 +134,111 @@ public class Boundary
 以上で完了。保存をしておく。
 
 
+# 6. [ショットの作成:Creating shots](http://unity3d.com/jp/learn/tutorials/projects/space-shooter/creating-shots?playlist=17147)
+アートワークの組み立てとPhysics、C#スクリプトでショットを作成する。
 
+まずは作業を簡単にするためにプレイヤーを非表示にする。
+- [Hierarhcy]ビューから[Player]を選択
+- [Inspector]ビューの一番上のコンポーネント名の左のチェックを外す
+    - プレイヤーが消える
+
+## ゲームオブジェクトの作成
+- [Hierarchy]ビューの[Create]から[Create Empty]を選択
+- 作成したゲームオブジェクトの名前を「Bold」に変更する
+- [Inspector]ビューの[Transform]の右の歯車から[Reset]を押して位置を初期位置にする
+- ビジュアルエフェクトを張り付けるためにもう一つゲームオブジェクトを作成する。[Hierarchy]ビューの[Create]から[3D Object]>[Quad]を選択
+- オブジェクト名を[VFX]に変更する
+- [VFX]を選択して、[Inspector]ビューの[Transform]の右の歯車から[Reset]を選択
+- [VFX]をドラッグして、[Bold]にドロップする
+    - これで、VFXはBoldの子供になる
+
+## 見た目の調整
+この段階ではVFXはカメラに対して直角のため、[Game]ビューで見えない。VFXをX軸に対して90°回転させて表示されるようにする。
+- [VFX]を選択
+- [Inspector]ビューの[Transform]の[Rotation]の[X]を「90」にする
+    - これでVFXが画面に表示される
+
+次にアートワークを設定する。
+- [Project]ビューの[Textures]フォルダーの左をクリックして開く
+
+[fx_lazer_orange]がショット用のテクスチャ。直接ゲームオブジェクトにドラッグ＆ドロップすると、マテリアルが自動的に作成されるが、今回は自分でマテリアルを作成して適用する。
+- [Project]ビューから[Materials]フォルダーを選択
+- [fx_bolt_orange]を選択して、[Delete]キーで削除
+- [Project]ビューの[Create]から[Material]を選択
+- 作成したマテリアルの名前を[fx_bolt_orange]に変更
+- [Project]ビューの[Textures]フォルダーから[fx_bolt_orange_dff]をドラッグして、[Inspector]ビューの[Albedo]欄の左の四角の枠にドロップする
+    - これでテクスチャーをマテリアルに設定できた
+- [Project]ビューの[Materials]フォルダーから[fx_bolt_orange]をドラッグして、[Hierarchy]ビューの[VFX]にドロップ
+    - これでテクスチャがVFXに適用される
+
+この段階ではまだ周りの黒い部分が見えてしまう。最初のシェーダーは今回は適当ではない。光っている部分が画面に重ねられて、黒いところは透けていて欲しい。このような場合は加算シェーダーを利用する。
+
+- [Project]ビューの[Materials]フォルダーから[fx_bolt_orange]を選択
+- [Inspector]ビューの[Shader]欄をクリックして、[Particles]>[Additive]を選択
+    - これで黒の部分は背景が表示されて、白の部分は画面に追加されるようになる
+- [Shader]を、[Mobile]>[Particles]>[Additive]にしてみる
+    - Mobile用のシェーダーはモバイル用のゲーム以外でも利用できる。通常、Mobile用のシェーダーの方がリソースが軽くなる代わりに、機能やクオリティが下がる。見た目に影響が出ないようであればMobile用のシェーダーを利用することでパフォーマンスの向上が期待できる。今回はMobile用のシェーダーを利用する
+
+## 当たり判定の設定
+- [Hierarchy]ビューから[Bolt]を選択
+- 動くものに当たり判定を持たせる場合はRigidbodyが必要
+- [Add Component]から[Physics]>[Rigidbody]を選択
+- 重力は不要なので[Use Gravity]のチェックは外す
+
+当たり判定はBoltが担当するので、VFXからコライダーを外す。
+- [Hierarchy]ビューから[VFX]を選択
+- [Inspector]ビューの[Mesh Collider]の右の歯車を押して、[Remove Component]を押して削除
+
+Boltの当たり判定をカプセルコライダーで作成する。
+- [Hierarchy]ビューから[Bolt]を選択
+- [Inspector]ビューから[Add Component]>[Physics]>[Capsule Collider]を選択
+
+球に見えるが、カプセルコライダーは2つの球とそれをつなぐ円筒でできている。これをショットの画像に合わせる。
+- [Inspector]ビューの[Casule Collider]コンポーネントの[Radius]の値を小さくして細くする
+- 向きが一致していないので、[Direction]欄をクリックして[Z-Axis]に変更
+- 画像に合うように[Radius]と[Height]を調整
+    - Radius:0.03
+    - Height:0.5
+- [Is Trigger]にチェックを入れて衝突処理をキャンセルする
+
+## 処理
+ショットの動作のスクリプトを作成する。
+
+- [Hierarchy]ビューから[Bolt]を選択
+- [Inspector]ビューから[Add Component]>[New Script]を選択
+- [Name]を「Mover」にして、[Create And Add]を選択
+- [Project]ビューから作成した[Mover]スクリプトをドラッグして、[Scripts]フォルダーにドロップ
+- [Scripts]フォルダーを開いて、[Mover]をダブルクリックしてエディターで開く
+- クラス内を削除
+
+ゲームオブジェクトが生成されたらすぐにショット自身が自分の速度を設定するようにしたい。生成後にすぐに呼び出されるハンドラーStartを作成して、初速を設定する。
+- 初速を表す変数speedと、Rigidbodyのインスタンスを保持する変数rigを定義する
+- 以下のコードを{}内に入力する
+>|cs|
+    public float speed;
+    Rigidbody rig;
+||<
+- Start関数を定義
+- Rigidbodyのインスタンスをrigに代入
+- rig.velocityに、Z方向(Vector3.forwardで表現できる)にspeedを設定した値を代入する
+- 以上を行うコードが以下なので、上記のコードに続けて入力する
+>|cs|
+    void Start()
+    {
+        rig = GetComponent<Rigidbody>();
+        rig.velocity = Vector3.forward * speed;
+    }
+||<
+- すべてを保存して、Unityに切り替える
+- [Hierarchy]ビューから[Bolt]を選択
+- [Inspector]ビューの[Mover]コンポーネントの[Speed]欄に「20」を入力
+
+## プレハブ化してテスト
+動作は設定できたので、ショットをプレハブ化して動作を試してみる。
+
+- [Hierarchy]ビューから[Bolt]をドラッグして、[Project]ビューの[Prefabs]フォルダーにドロップ
+- Boltはスクリプトで生成するのでHierarchyには不要。[Hierarchy]ビューから[Bolt]を選択して、[Delete]キーで削除
+
+以上ができたら実行する。[Project]ビューから[Bolt]プレハブを[Hierarchy]ビューにドロップすると、ショットが飛んでいくようになる。
+
+現在は、ショットが画面外に出ても消えずに残ってしまう。画面外に出たらショットを消したり、プレイヤーがショットを撃つように次のステップで実装する。
