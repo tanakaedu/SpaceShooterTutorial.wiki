@@ -69,8 +69,9 @@ Asteroidは動いて当たり判定があるのでRigidbodyを設定しておく
 - [Inspector]ビューから[Add Component]>[Physics]>[Rigidbody]を選択
 - 重力落下は不要なので[Inspector]ビューの[Use Gravity]のチェックを外す
 
-当たり判定を追加する。
+## 当たり判定を追加
 - [Inspector]ビューから[Add Component]>[Physics]>[Capsule Collider]を選択
+- [Is Trigger]にチェックを入れる
 
 [Scene]ビューを見ながら、[Capsule Collider]の大きさを調整する
 - [Inspector]ビューの[Capsule Collider]コンポーネントにある[Edit Collider]を有効にすると、[Scene]ビューのコライダーに操作用のハンドルが表示されて、[Scene]ビュー上で大きさを調整できる
@@ -105,7 +106,7 @@ tumbleというfloat型のパラメータと、Rigidbodyのインスタンスを
 - [Inspector]ビューの[Rigidbody]コンポーネントの[Angular Drag]を「0」にする
 
 ## ショットに反応させる
-ショットがAsteroidに当たっても何も起きない。これはショットにIs Triggerが設定されていて衝突しないからである。両者が作用するようにするにはスクリプトで制御する必要がある。
+ショットがAsteroidに当たっても何も起きない。これは両者にIs Triggerが設定されていて衝突しないからである。両者が作用するようにするにはスクリプトで制御する必要がある。
 
 - [Hierarchy]ビューから[Asteroid]を選択
 - [Inspector]ビューから[Add Component]>[New Script]を選択
@@ -161,6 +162,70 @@ tumbleというfloat型のパラメータと、Rigidbodyのインスタンスを
 
 これで回転して、破壊できるAsteroidができあがった。次は爆発とAsteroidの移動を実装して、シーンを制御できるようにプレハブ化する。
 
+# 3. [爆発:Explosions](http://unity3d.com/jp/learn/tutorials/projects/space-shooter/explosions?playlist=17147)
+障害物やプレイヤーが破壊される時の爆発を作成する。
+
+## スクリプトを追加
+- [Project]ビューの[Scripts]フォルダーから[DestroyByContact]をダブルクリックしてエディターで開く
+- 5行目付近に爆発用のプレハブを入れておくGameObject型の変数explosionを定義する
+```cs
+    public GameObject explosion;
+```
+- 11行目付近のDestory(other.gameObject);の上の行に以下のコードを追加する
+```cs
+        Instantiate(explosion, transform.position, transform.rotation);
+```
+- すべてを保存して、Unityに切り替える
+
+## 爆発の設定
+爆発用のプレハブはすでに用意されていて、Projectビューの[Prefabs]>[VFX]>[Explosions]フォルダーに入っている。
+- [Hierarchy]ビューから[Asteroid]を選択
+- [Project]ビューの[Prefabs]>[VFX]>[Explosions]フォルダーを開く
+- 開いたフォルダー内の[explosion_asteroid]をドラッグして、[Inspector]ビューの[Destroy By Contact]コンポーネントの[Explosion]欄にドロップする
+実行してAsteroidをショットで撃つと爆発するようになる。
+
+## プレイヤーも爆発させる
+プレイヤーがAsteroidに突っ込むと爆発するが、Asteroidだけなのでさびしい。爆発のコードを追加して、相手がプレイヤーだった場合はプレイヤーも爆発させるようにする。
+- Visual Studioに切り替える
+
+プレイヤー用のプレハブを受け渡すための変数を作成する。
+- [explosion]の定義の下の行に以下を追加
+```cs
+    public GameObject playerExplosion;
+```
+
+プレイヤーとぶつかった時は、プレイヤーの爆発も生成するようなコードを追加する。
+- 先に追加した爆発をInstantiateするコードの下に以下を追加する
+```cs
+        if (other.CompareTag("Player"))
+        {
+            Instantiate(playerExplosion, other.transform.position, other.transform.rotation);
+        }
+```
+- すべてを保存してUnityに切り替える
+- [Hierarchy]ビューから[Player]を選択
+- [Inspector]ビューの[Tag]を[Player]に切り替える
+- [Hierarchy]ビューから[Asteroid]を選択
+- [Project]ビューの[Prefabs]>[VFX]>[Explosions]フォルダー内の[explosion_player]をドラッグして、[Inspector]ビューの[Destroy By Contact]コンポーネントの[Player Explosion]欄にドロップ
+実行してプレイヤーでAsteroidに突っ込んで爆発を確認する。
+
+## Asteroidを動かす
+ショットで作成したスクリプトを利用する。
+- [Project]ビューの[Scripts]フォルダー内の[Mover]をドラッグして、[Hierarchy]ビューの[Asteroid]にドロップ
+- [Inspector]ビューの[Mover]コンポーネントの[Speed]欄を「-5」にする
+実行すると、-5の速度でAsteroidが動く。マイナスの値なのでショットと逆方向に移動する。
+
+画面外に出るとBoundaryが発動してAsteroidが消えることも確認する。
+
+## プレハブ化
+自動的に生成できるようにプレハブ化して、HierarchyのAsteroidは削除する。
+- [Hierarchy]ビューから[Asteroid]をドラッグして、[Project]ビューの[Prefabs]フォルダーにドロップ
+
+プレハブ化をしたらHierarchyのAsteroidは不要なので削除する。
+- [Hierarchy]ビューから[Asteroid]を選択
+- [Delete]キーで削除
+
+以上でAsteroidプレハブは完成。次はゲームを制御する機能を実装する。
 
 # 演習
 - OnTriggerExitがどういうもので、どのように使うかを解説せよ
@@ -169,9 +234,4 @@ tumbleというfloat型のパラメータと、Rigidbodyのインスタンスを
 - Random.insideUnitSphereの使い方を解説せよ
 - OnTriggerEnterがどういうもので、どのように使うかを解説せよ
 - DestroyByContact()スクリプト内のOnTriggerEnter()が何をしているかを解説せよ
-
-
-
-
-
 
