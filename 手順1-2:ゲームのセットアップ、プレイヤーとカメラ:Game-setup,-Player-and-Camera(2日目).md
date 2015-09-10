@@ -17,7 +17,7 @@
 - [Scripts]フォルダーを選択
 - [PlayerController]をダブルクリックしてエディターを開く
 
-## スクリプトを作成
+## スクリプトを入力
 - {}内を削除
 - ビデオにはないが、Rigidbodyを利用するために以下のコードを{}内に記載する
 ```cs
@@ -58,7 +58,7 @@
 - Consoleウィンドウにエラーが表示されていないことを確認したら実行。実行に成功したら、カーソルキーを押してプレイヤーが移動することを確認する。
 
 ## 速度を調整
-プレイヤーが動くようになったが、速度が遅いので調整する。GetAxis()関数は-1～1の値を返すのでこれでは速度が足りない。速度を調整できるようにする。
+プレイヤーが動くようになったが速度が遅い。GetAxis()関数は-1～1の値を返すのでこれでは速度が足りない。速度を調整できるようにする。
 
 - VisualStudioに切り替える
 - 5行目付近、変数rigの下に以下のコードを入力する。これに速度を設定する。速度は秒速を指定することになる。
@@ -67,7 +67,7 @@
 ```
 - 17行目付近から「rig.velocity = movement;」という行を探して、以下の通り書き加える
 ```cs
-        rig.velocity = movement*speed;
+        rig.velocity = movement * speed;
 ```
 - 保存をしたらUnityに切り替える
 - speedはpublicというキーワードを付加したのでUnityのInspectorに表示されるようになる。Playerを選択して、[Inspector]ビューから[Speed]欄を探して「10」を入力する
@@ -241,4 +241,87 @@ Boltの当たり判定をカプセルコライダーで作成する。
 
 以上ができたら実行する。[Project]ビューから[Bolt]プレハブを[Hierarchy]ビューにドロップすると、ショットが飛んでいくようになる。
 
-現在は、ショットが画面外に出ても消えずに残ってしまう。画面外に出たらショットを消したり、プレイヤーがショットを撃つように次のステップで実装する。
+次に、作成したショットをプレイヤーが撃つように実装する。
+
+# 7. [ショットを発射:Shooting Shots](http://unity3d.com/jp/learn/tutorials/projects/space-shooter/shooting-shots?playlist=17147)
+コードの作成とシーンの設定をして、ショットを撃つ。
+
+## プレイヤーを元に戻す
+ショットの作成が完了したので、無効にしていたプレイヤーを有効にする。
+- [Hierarchy]ビューから[Player]を選択
+- [Inspector]ビューの上方にある[Player]の左のチェックを入れる
+
+## ショットを発射する場所の用意
+ショットを発射する場所をゲームオブジェクトで用意する。
+- [Ctrl]と[Shift]キーを押しながら[N]キーを押すと、空のゲームオブジェクトが作成できる
+- 名前を[Shot Spawn]に変更
+
+ショットの発射場所はプレイヤーに伴って移動するので、Shot SpawnをPlayerの子供にする。
+- [Shot Spawn]をドラッグして、[Player]にドロップ
+
+ショットはプレイヤーの前方から発射させたい。Shot Spawnの位置を調整する。
+- [Player]の左側の三角をクリックして開く
+- [Shot Spawn]を選択して、[Scene]ビューを見ながら場所を調整する。[Transform]>[Position]>[Z]を「1.25]ぐらいに設定
+- [Project]ビューから[Bolt]プレハブをドラッグして、[Shot Spawn]にドロップすると、発射場所が確認できる。確認が完了したら[Hierarchy]の[Bolt]は削除しておく
+
+## ショットを撃つスクリプトをプレイヤーのスクリプトに追加
+スクリプトを開く。
+- [Hierarchy]ビューから[Player]を選択
+- [Inspector]ビューから[PlayerController]コンポーネントを探して、[Script]の欄をダブルクリックしてエディターで開く
+
+ショットのプレハブを保持するshotと、発射場所を保持するshotSpawnを定義する。
+- 14行目付近の[boundary]の定義の下に以下を追加
+```cs
+    public GameObject shot;
+    public Transform shotSpawn;
+```
+
+ショットボタン(左[Ctrl]キー)が押された時に、ショットのプレハブからゲームオブジェクトをシーンに生成する。今回ははPhysicsは利用しないのでUpdate()関数に実装する。
+- 20行目付近から[void FixedUpdate()]関数を見つけて、その上に以下を追加して、フレームごとに処理する関数を作成
+```cs
+    void Update()
+    {
+        Instantiate(shot, shotSpawn.position, shotSpawn.rotation);
+    }
+```
+Instantiateを使うとプレハブをシーンに生成できる。Instantiateの使い方などは、VisualStudio内にコードを書いて(を書くとポップアップに表示される。また、Webブラウザーで「unity3d instantiate」のキーワードで検索をして、「Object.Instantiate - Unity - Scripting API:」というページを選ぶと公式のリファレンスを参照できる。
+
+- 上書き保存をしてUnityに切り替える
+- [Hierarchy]ビューから[Player]を選択
+- [Project]ビューの[Prefabs]フォルダー内の[Bolt]をドラッグして、[Inspector]ビューの[Player Controller]コンポーネントの[Shot]欄にドロップ
+- [Hierarchy]ビューの[Shot Spawn]をドラッグして、[Inspector]ビューの[Shot Spawn]欄にドロップ
+実行してみよう。フレームごとにショットを連射するようになる。
+
+キーを押した時にショットを撃つようにする。さらにそのままだとボタンを押しっぱなしにすると次々に撃ってしまうので、一定時間が経たないと次のショットを撃てないようにする。
+
+- 17行目付近の[shotSpawn]の定義の下に以下の時間を管理するための変数を定義する。
+```cs
+    public float fireRate;
+    float nextFire;
+```
+- 先ほど入力した[void Update()]関数を以下のように修正する
+```cs
+    void Update()
+    {
+        if (Input.GetButton("Fire1") && (Time.time > nextFire)) {
+            nextFire = Time.time + fireRate;
+            Instantiate(shot, shotSpawn.position, shotSpawn.rotation);
+        }
+    }
+```
+- すべて保存して、Unityに切り替える
+
+弾を撃つ間隔を設定する。
+- [Hierarchy]ビューから[Player]を選択
+- 1秒間に4発撃つようにしたいので、[Fire Rate]欄を「0.25」にする
+
+実行して左[Ctrl]キーを押すと、秒速4発でショットを撃つようになる。現在はショットが画面外に出ても消えずに残ってしまう。今後のステップで、画面外に出たらショットを消すなどを行う。
+
+
+# 演習
+- プレイヤーを移動させるスクリプトを抜き出して、コードの解説をせよ
+- 画面外に出ないようにするコードを抜き出して、コードの解説をせよ
+- InstantiateについてWebで検索して、使い方を解説せよ
+- ショット時に使われているInstantiateのコードの解説をせよ
+- Input.GetAxisRaw()について調べよ。現在利用しているInput.GetAxis()を変更した時にどのように動作が変化するか観察せよ
+
