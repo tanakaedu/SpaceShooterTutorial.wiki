@@ -144,7 +144,7 @@ public class Boundary
 
 ## ゲームオブジェクトの作成
 - [Hierarchy]ビューの[Create]から[Create Empty]を選択
-- 作成したゲームオブジェクトの名前を「Bold」に変更する
+- 作成したゲームオブジェクトの名前を「Bolt」に変更する
 - [Inspector]ビューの[Transform]の右の歯車から[Reset]を押して位置を初期位置にする
 - ビジュアルエフェクトを張り付けるためにもう一つゲームオブジェクトを作成する。[Hierarchy]ビューの[Create]から[3D Object]>[Quad]を選択
 - オブジェクト名を[VFX]に変更する
