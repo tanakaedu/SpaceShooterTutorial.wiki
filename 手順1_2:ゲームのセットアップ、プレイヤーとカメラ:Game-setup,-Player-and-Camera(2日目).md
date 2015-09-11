@@ -42,9 +42,9 @@
         float moveVertical = Input.GetAxis("Vertical");
 ```
 - 移動はRigidbodyの速度を表すvelocityを利用。これはx,y,zの3つの方向の値を持つ3次元ベクトルで、Unityでは Vector3 型という
--- 今回はy方向へは移動しないので、y方向の移動は0とする
--- x方向はmoveHorizontalの値
--- z方向はmoveVerticalの値
+    - 今回はy方向へは移動しないので、y方向の移動は0とする
+    - x方向はmoveHorizontalの値
+    - z方向はmoveVerticalの値
 - 以上をVector3型の変数movementを定義して代入するのが以下のコード。上記のコードに続けて入力
 ```cs
         Vector3 movement = new Vector3(moveHorizontal, 0f, moveVertical);
@@ -79,7 +79,7 @@
 Rigidbodyのpositionを使って移動範囲を限定する。範囲の限定にはMathf.Clamp()という関数を利用する。これは、ある値が、指定の最小値から最大値の間に収まるように数値を調整してくれる関数である。
 
 - using定義の下に以下のように移動範囲の値を保持するためのクラスを作成する
--- [System.Serializable]は、Unityにその下のクラスを認識できるようにするためのキーワード。これを書いておくと、自分で作成したクラスを、Inspectorに表示することができるようになる
+    - [System.Serializable]は、Unityにその下のクラスを認識できるようにするためのキーワード。これを書いておくと、自分で作成したクラスを、Inspectorに表示することができるようになる
 ```cs
 [System.Serializable]
 public class Boundary
@@ -103,10 +103,10 @@ public class Boundary
 - [Hierarchy]ビューから[Player]を選択
 - [Inspector]ビューから[PlayerController]コンポーネントの[Boundary]欄を見つけて、左の三角マークを押して開く
 - 以下の値を設定
--- xMin=-6
--- xMax=6
--- zMin=-4
--- zMax=8
+    - xMin=-6
+    - xMax=6
+    - zMin=-4
+    - zMax=8
 
 以上できたら実行して動かしてみよう。画面外へ出なくなった。
 
