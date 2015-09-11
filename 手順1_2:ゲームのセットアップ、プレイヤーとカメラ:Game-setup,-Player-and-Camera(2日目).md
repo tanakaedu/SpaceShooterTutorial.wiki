@@ -149,7 +149,7 @@ public class Boundary
 - ビジュアルエフェクトを張り付けるためにもう一つゲームオブジェクトを作成する。[Hierarchy]ビューの[Create]から[3D Object]>[Quad]を選択
 - オブジェクト名を[VFX]に変更する
 - [VFX]を選択して、[Inspector]ビューの[Transform]の右の歯車から[Reset]を選択
-- [VFX]をドラッグして、[Bold]にドロップする
+- [VFX]をドラッグして、[Bolt]にドロップする
     - これで、VFXはBoldの子供になる
 
 ## 見た目の調整
