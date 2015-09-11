@@ -166,7 +166,7 @@ public class Boundary
 - [fx_bolt_orange]を選択して、[Delete]キーで削除
 - [Project]ビューの[Create]から[Material]を選択
 - 作成したマテリアルの名前を[fx_bolt_orange]に変更
-- [Project]ビューの[Textures]フォルダーから[fx_bolt_orange_dff]をドラッグして、[Inspector]ビューの[Albedo]欄の左の四角の枠にドロップする
+- [Project]ビューの[Textures]フォルダーから[fx_lazer_orange_dff]をドラッグして、[Inspector]ビューの[Albedo]欄の左の四角の枠にドロップする
     - これでテクスチャーをマテリアルに設定できた
 - [Project]ビューの[Materials]フォルダーから[fx_bolt_orange]をドラッグして、[Hierarchy]ビューの[VFX]にドロップ
     - これでテクスチャがVFXに適用される
