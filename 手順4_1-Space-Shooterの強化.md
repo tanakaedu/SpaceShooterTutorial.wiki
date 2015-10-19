@@ -1,4 +1,4 @@
-In this session we will be Extending the Space Shooter Project by implementing the "Final Chapter" of the project. Originally intended as "stretch goals" for the student to implement on their own, we will be covering how to add enemies with very basic manoeuvring and shooting, additional hazards of different types and scrolling the background. 
+- [公式ページ Space Shooterチュートリアル 4. Extending Space Shooter](http://unity3d.com/jp/learn/tutorials/modules/beginner/live-training-archive/extending-space-shooter?playlist=17147)
 
 プロジェクトの最終章として、Space Shooterを強化するための実装をする。学生が自分でゴールを設定して独自の改造ができるように、基本的なマナーに従った敵の追加方法や、ショット、異なる種類の障害物、背景のスクロールの方法を提示する。
 
@@ -23,7 +23,7 @@ In this session we will be Extending the Space Shooter Project by implementing t
 
 # 敵の作成
 ## ゲームオブジェクトの作成
-- [Hierarchy]ビューの[Create]から[Create Empty]で空のゲームオブジェクトを作成
+1. [Hierarchy]ビューの[Create]から[Create Empty]で空のゲームオブジェクトを作成
 - 作成したGame Objectの名前を[Enemy Ship]に変更
 - [Hierarhcy]ビューの[Enemy Ship]を選択
 - [Inspector]ビューの[Transform]を[Reset]
@@ -35,7 +35,7 @@ In this session we will be Extending the Space Shooter Project by implementing t
 - [Project]ビューの[Prefabs]>[VFX]>[Engines]フォルダーから[engines_enemy]をドラッグして、[Hierarchy]ビューの[Enemy Ship]にドロップして、エンジン噴射を追加する
 
 ## ロジックの実装
-- [Hierarchy]ビューから[Enemy Ship]を選択
+1. [Hierarchy]ビューから[Enemy Ship]を選択
 - [Inspector]ビューの[Add Component]から、[Physics]>[Rigidbody]を追加
 - [Inspector]ビューの[Rigidbody]コンポーネントの[Use Gravity]のチェックをはずす
 - [Inspector]ビューの[Add Compoennt]から、[Physics]>[Sphere Collider]を追加
@@ -43,13 +43,13 @@ In this session we will be Extending the Space Shooter Project by implementing t
 - [Inspector]ビューの[Sphere Collider]コンポーネントの[Is Trigger]にチェック
 
 ## 当たり判定の実装
-- [Project]ビューの[Scripts]から[DestroyByContact]スクリプトをドラッグして、[Inspector]ビューの[Enemy Ship]にドロップ
+1. [Project]ビューの[Scripts]から[DestroyByContact]スクリプトをドラッグして、[Inspector]ビューの[Enemy Ship]にドロップ
 - [Hierarchy]ビューから[Enemy Ship]を選択
 - [Project]ビューの[Prefabs]>[VFX]>[Explosions]から[explosion_player]をドラッグして、[Inpsector]ビューの[Destroy By Contact]コンポーネントの[Player Explosion]欄にドロップ
 - [Inspector]ビューの[Destroy By Contact]コンポーネントの[Score Value]を[20]にして、敵を20点にする
 - [Project]ビューの[Audio]フォルダーから[explosion_enemy]をドラッグして、[Prefabs]>[VFX]>[Explosion]の[explosion_enemy]にドロップして爆発音を設定
+- [Hierarchy]ビューから[Enemy Ship]を選択
 - [Project]ビューの[Prefabs]>[VFX]>[Explosions]から[explosion_enemy]をドラッグして、[Inpsector]ビューの[Destroy By Contact]コンポーネントの[Explosion]欄にドロップ
 
 以上ができたら、実行して敵を撃つと破壊できるようになる。
-
 
