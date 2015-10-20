@@ -22,7 +22,7 @@
 
     private AudioSource audioSource;
 ```
-- 書く変数の役目は以下の通り
+3. 書く変数の役目は以下の通り
   - shot=敵の弾のプレハブ
   - shotSpawn=弾を撃つ場所
   - fireRate=弾を撃つ間隔の秒数
@@ -33,7 +33,7 @@
         audioSource = GetComponent<AudioSource>();
         InvokeRepeating("Fire", delay, fireRate);
 ```
-- 上記の意味は以下の通り
+1. 上記の意味は以下の通り
   - 1行目はコンポーネントに追加されているオーディオソースのインスタンスを取得
   - 2行目はFire関数をゲーム起動からdelay秒後に呼び出したのち、fireRate秒ごとに繰り返し呼び出す
 - Update()をFire()に書き換えて、以下のコードを追加。弾をshotSpawnの位置と向きに撃つ
@@ -42,7 +42,7 @@
         Instantiate(shot, shotSpawn.position, shotSpawn.rotation);
     }
 ```
-- 上書き保存してUnityに切り替える
+1. 上書き保存してUnityに切り替える
 
 ## 弾を撃つ場所の設定
 1. [Hierarchy]ビューから[Enemy Ship]を右クリックして、[Create Empty]で空のゲームオブジェクトを子供として追加
@@ -74,14 +74,14 @@ DestroyByContactを利用するが、現在のスクリプトは、敵を破壊�
 ```
         if (other.CompareTag("Boundary") || other.CompareTag("Enemy"))
 ```
-- 変数explosionがnullの時は、爆発を生成しないようにするために、[Instantiate(explosion, transform.position, transform.rotation);]を以下のようにif文で囲う
+4. 変数explosionがnullの時は、爆発を生成しないようにするために、[Instantiate(explosion, transform.position, transform.rotation);]を以下のようにif文で囲う
 ```
         if (explosion != null)
         {
             Instantiate(explosion, transform.position, transform.rotation);
         }
 ```
-- 以上を書き換えたらすべてを保存してUnityに切り替える
+5. 以上を書き換えたらすべてを保存してUnityに切り替える
 - [Hierarhcy]ビューから[Bolt Enemy]を選択
 - [Project]ビューの[Prefabs]>[VFX]>[Explosions]フォルダーから[explosion_player]をドラッグして、[Inspector]ビューの[Destroy By Contact]コンポーネントの[Player Explosion]欄にドロップ
 - Explosionはnullにしておくので設定不要。スコアも自機が爆発する時は入る必要がないので0のままでよい
@@ -118,7 +118,7 @@ DestroyByContactを利用するが、現在のスクリプトは、敵を破壊�
 ```
         rig.velocity = rig.transform.forward * speed;
 ```
-- すべてを保存して、Unityに切り替える
+3. すべてを保存して、Unityに切り替える
 
 以上で、正しく動作する。
 
@@ -242,14 +242,15 @@ Unityでは画面の中心が0なので、画面の左側にいる時は右方�
 - [Inspector]ビューから[+]を押す
 - [EvasiveManeuver]を選択
 - [Apply]を押す
-以上で、必ず[Mover]が先に実行されるようになるので、前進しなくなる症状がなくなる。
+以上で[Mover]が先に実行されるようになるので、前進しなくなる症状がなくなる。
 
-## プレハブ化と出現
+
+# プレハブ化と出現
 敵を障害物と同様に出現させよう。
 
 1. [Hierarchy]ビューから[Enemy Ship]をドラッグして、[Project]ビューの[Prefabs]フォルダーにドロップしてプレハブ化
 - [Hierarchy]ビューから[Enemy Ship]を削除
 - [Hierarchy]ビューから[Game Controller]を選択
-- 
+
 
 
