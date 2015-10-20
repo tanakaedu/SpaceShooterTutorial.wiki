@@ -99,12 +99,10 @@ DestroyByContactを利用するが、現在のスクリプトは、敵を破壊�
 1. [Project]ビューの[Prefabs]から全ての[Asteroid]を選択(1つしかない場合は１つでよい)
 - [Inspector]ビューの[Tag]欄をクリックして[Enemy]を選択
 
-## 敵の弾のプレハブ化
+## 敵の仕上げ
 1. [Hierarchy]ビューから[Bolt Enemy]をドラッグして、[Project]ビューの[Prefabs]フォルダーにドロップしてプレハブ化
 - [Bolt Enemy]が完成したので、[Hierarchy]ビューから[Bolt Enemy]を削除
-
-## 敵の仕上げ
-1. [Hierarchy]ビューから[Enemy Ship]を選択
+- [Hierarchy]ビューから[Enemy Ship]を選択
 - [Project]ビューの[Prefabs]フォルダーから[Bolt Enemy]をドラッグして、[Inspector]ビューの[Shot]欄にドロップ
 - [Hierarchy]ビューから[Shot Spawn]をドラッグして、[Inspector]ビューの[Shot Spawn]欄にドロップ
 - [Inspector]ビューの[Fire Rate]欄を[1.5]、[Delay]欄を[0.5]
@@ -118,9 +116,10 @@ DestroyByContactを利用するが、現在のスクリプトは、敵を破壊�
 ```
         rig.velocity = rig.transform.forward * speed;
 ```
-3. すべてを保存して、Unityに切り替える
+1. すべてを保存して、Unityに切り替える
 
 以上で、正しく動作する。
+
 
 # 敵の移動(動画の1:08'36から)
 ## 初速度の設定
@@ -151,7 +150,7 @@ DestroyByContactを利用するが、現在のスクリプトは、敵を破壊�
     private float targetManeuver;
     private Rigidbody rb;
 ```
-- それぞれの役目は以下の通り
+1. それぞれの役目は以下の通り
   - dodge=身をかわす、さっと避けるなどの意。左右移動の上限速度を表す
   - smoothing=左右移動時に、現在の速度から目的の速度に移行するなめらかさを指定
   - tilt=左右の移動速度を、機体の傾きに変換するための係数
@@ -170,7 +169,7 @@ DestroyByContactを利用するが、現在のスクリプトは、敵を破壊�
         StartCoroutine(Evade());
     }
 ```
-- 各行の意味は以下の通り
+1. 各行の意味は以下の通り
   1. 自分が持っているRigidbodyのインスタンスを変数rbに取得
   - 現在の速度を変数currentSpeedに取得
   - コルーチンEvade()を開始
@@ -189,7 +188,7 @@ DestroyByContactを利用するが、現在のスクリプトは、敵を破壊�
         }
     }
 ```
-- 上記の意味は以下の通り
+1. 上記の意味は以下の通り
   1. IEnumeratorで、コルーチンとして動作するようになる
   - startWait.x～startWait.yの範囲の乱数を求めて、その秒数だけ待つ
   - 無限ループ
@@ -212,7 +211,7 @@ Unityでは画面の中心が0なので、画面の左側にいる時は右方�
         rb.rotation = Quaternion.Euler(0f, 0f, rb.velocity.x * -tilt);
     }
 ```
-- 意味は以下の通り
+1. 意味は以下の通り
   1. 変数newManeuverに、現在のX速度を、目的の速度であるtargetManeuverに、3番目の引数だけ近づけた値を求める
   - X速度をnewManeuver、Y速度0、Z速度をcurrentSpeedとして新しい速度として設定する
   - 座標rb.positionが、boundaryの範囲に収まるように調整
