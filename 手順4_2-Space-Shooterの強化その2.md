@@ -123,12 +123,133 @@ DestroyByContactを利用するが、現在のスクリプトは、敵を破壊�
 以上で、正しく動作する。
 
 # 敵の移動(動画の1:08'36から)
-## 移動スクリプトの設定
+## 初速度の設定
 1. [Project]ビューの[Scripts]フォルダーから[Mover]をドラッグして、[Hierarchy]ビューの[Enemy Ship]にドロップ
 - とりあえずアステロイドと同じ速度を設定するために、[Inspector]ビューの[Mover]コンポーネントの[Speed]欄に[-5]を入力
 - 実行して動作を確認する
 
-## 出現と動作設定(1:11)
-敵の出現方法を考える。敵はアステロイドと同様に、画面上から左右はランダムの位置に出現する。また、左右に角度をつけたい。
+## 左右移動の作成(1:11)
+敵の左右方向の動きを考える。アステロイドは直進してくるが、敵は下方向に移動しながら、左右にも移動するようにする。
+
+1. [Hierarchy]ビューから[Enemy Ship]を選択
+- [Inspector]ビューの[Add Component]から[New Script]を選択
+- [EvasiveManeuver]という名前にして、[Create and Add]
+  - Evasive=回避行動 Maneuver=戦略
+- [Project]ビューのルートに作成された[EvasiveManeuver]をドラッグして、[Project]ビューの[Scripts]フォルダーにドロップ
+- [EvesiveManeuver]をダブルクリックして、エディターで開く
+- 5行目付近のクラス内に以下の変数定義を入力する
+```
+    public float dodge;
+    public float smoothing;
+    public float tilt;
+    public Vector2 startWait;
+    public Vector2 maneuverTime;
+    public Vector2 maneuverWait;
+    public Boundary boundary;
+
+    private float currentSpeed;
+    private float targetManeuver;
+    private Rigidbody rb;
+```
+- それぞれの役目は以下の通り
+  - dodge=身をかわす、さっと避けるなどの意。左右移動の上限速度を表す
+  - smoothing=左右移動時に、現在の速度から目的の速度に移行するなめらかさを指定
+  - tilt=左右の移動速度を、機体の傾きに変換するための係数
+  - startWait=行動を開始するまでのランダム値の範囲。xを最小値、yを最大値として利用
+  - maneuverTime=左右移動を実行する時間のランダム値の範囲。xとyは上に同じ
+  - maneuverWait=左右移動を停止する時間のランダム値の範囲。xとyは上に同じ
+  - boundary=画面外に出ないようにするための範囲
+  - currentSpeed=Z方向の移動速度
+  - targetManeuver=左右移動する時に目指す目的速度
+  - rb=リジッドボディのインスタンス
+- [void Start()]関数を以下のように実装する
+```
+    void Start () {
+        rb = GetComponent<Rigidbody>();
+        currentSpeed = rb.velocity.z;
+        StartCoroutine(Evade());
+    }
+```
+- 各行の意味は以下の通り
+  1. 自分が持っているRigidbodyのインスタンスを変数rbに取得
+  - 現在の速度を変数currentSpeedに取得
+  - コルーチンEvade()を開始
+- 左右の回避行動を管理するコルーチンEvade()を作成する。Start関数の下に以下を追加する
+```
+    IEnumerator Evade()
+    {
+        yield return new WaitForSeconds(Random.Range(startWait.x, startWait.y));
+
+        while(true)
+        {
+            targetManeuver = Random.Range(1, dodge) * -Mathf.Sign(transform.position.x);
+            yield return new WaitForSeconds(Random.Range(maneuverTime.x, maneuverTime.y));
+            targetManeuver = 0f;
+            yield return new WaitForSeconds(Random.Range(maneuverWait.x, maneuverWait.y));
+        }
+    }
+```
+- 上記の意味は以下の通り
+  1. IEnumeratorで、コルーチンとして動作するようになる
+  - startWait.x～startWait.yの範囲の乱数を求めて、その秒数だけ待つ
+  - 無限ループ
+  - 変数targetManeuverに、1～dodgeの乱数を求めて、正負を現在のX座標の正負の反対にする。
+Unityでは画面の中心が0なので、画面の左側にいる時は右方向に、右側にいる時は左方向に移動するようになる。
+  - maneuverTime.x～maneuverTime.yの乱数を求めて、その秒数だけ待つ。この間、FixedUpdateで設定した方向に移動する
+  - targetManeuverに0を入れる
+  - maneuverWait.x～maneuverWait.yの乱数を求めて、その秒数だけ待つ。この間、敵は左右移動を停止する
+- 移動処理を実装する。Rigidbodyで動作させるので、Update()関数をFixedUpdate()に書き換えて、以下の通り実装する
+```
+    void FixedUpdate () {
+        float newManeuver = Mathf.MoveTowards(rb.velocity.x, targetManeuver, Time.fixedDeltaTime * smoothing);
+        rb.velocity = new Vector3(newManeuver, 0f, currentSpeed);
+        rb.position = new Vector3(
+            Mathf.Clamp(rb.position.x, boundary.xMin, boundary.xMax),
+            0f,
+            Mathf.Clamp(rb.position.z, boundary.zMin, boundary.zMax)
+        );
+
+        rb.rotation = Quaternion.Euler(0f, 0f, rb.velocity.x * -tilt);
+    }
+```
+- 意味は以下の通り
+  1. 変数newManeuverに、現在のX速度を、目的の速度であるtargetManeuverに、3番目の引数だけ近づけた値を求める
+  - X速度をnewManeuver、Y速度0、Z速度をcurrentSpeedとして新しい速度として設定する
+  - 座標rb.positionが、boundaryの範囲に収まるように調整
+  - 回転rb.rotationを、オイラー関数で求める。x,y軸は回転させず、z軸を現在の速度に-tiltを掛けた値とする
+- 以上で完了。上書き保存して、Unityに切り替える
+
+## EvasiveManeuverのUnityの設定
+1. [Hierarchy]ビューから[Enemy Ship]を選択
+- [Inspector]ビューの[Evasive Maneuver]コンポーネントの以下のパラメータを入力
+  - Dodge= 5
+  - Smoothing= 7.5
+  - Tilt= 10
+  - Start Wait: X= 0.5 / y= 1.5
+  - Maneuver Time: X= 1 / Y= 2
+  - Maneuver Wait: X= 1 / Y= 2
+- [Inspector]ビューの[Evasive Maneuver]コンポーネントの[Boundary]を開いて、以下の通り入力
+  - X Min = -6
+  - X Max = 6
+  - Z Min = -20
+  - Z Max = 20
+以上、設定できたら実行してみよう。敵が左右に動き始める。しかし、前進しない場合がある。これはスクリプト[Mover]と[Evasive Maneuver]の処理順番が不定だからである。Moverが先に実行されれば問題ないが、逆の順番だと初期速度が0のままなのでZ方向に動作しなくなる。処理順番を調整する。
+
+## スクリプトの処理順番の調整
+1. [Edit]メニューから[Project Settings]>[Script Execution Order]を選択
+- [Inspector]ビューから[+]を押す
+- [Mover]を選択
+- [Inspector]ビューから[+]を押す
+- [EvasiveManeuver]を選択
+- [Apply]を押す
+以上で、必ず[Mover]が先に実行されるようになるので、前進しなくなる症状がなくなる。
+
+## プレハブ化と出現
+敵を障害物と同様に出現させよう。
+
+1. [Hierarchy]ビューから[Enemy Ship]をドラッグして、[Project]ビューの[Prefabs]フォルダーにドロップしてプレハブ化
+- [Hierarchy]ビューから[Enemy Ship]を削除
+- [Hierarchy]ビューから[Game Controller]を選択
+- 
 
 
