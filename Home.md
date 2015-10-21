@@ -12,3 +12,5 @@ http://unity3d.com/jp/learn/tutorials/projects/space-shooter-tutorial
 - [作業手順4_1](https://github.com/tanakaedu/SpaceShooterTutorial/wiki/%E6%89%8B%E9%A0%864_1-Space-Shooter%E3%81%AE%E5%BC%B7%E5%8C%96)
   - [4日目成果物:SpaceShooter4_1.zip](http://edu.amdv.net/dat15/proj1/SpaceShooter4_1.zip)
 - [作業手順4_2](https://github.com/tanakaedu/SpaceShooterTutorial/wiki/%E6%89%8B%E9%A0%864_2-Space-Shooter%E3%81%AE%E5%BC%B7%E5%8C%96%E3%81%9D%E3%81%AE2)
+- [作業手順4_3](https://github.com/tanakaedu/SpaceShooterTutorial/wiki/%E6%89%8B%E9%A0%864_3-Space-Shooter%E3%81%AE%E5%BC%B7%E5%8C%96%E3%81%9D%E3%81%AE3)
+
