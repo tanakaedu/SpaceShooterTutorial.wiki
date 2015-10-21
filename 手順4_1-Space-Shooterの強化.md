@@ -4,18 +4,22 @@
 
 # 異なる種類の障害物を作る
 ## モデルの差し替え
-- [Project]ビューから[Prefabs]>[Asteroid]をドラッグして、[Hierarchy]ビューにドロップ
+1. [Project]ビューから[Prefabs]>[Asteroid]をドラッグして、[Hierarchy]ビューにドロップ
 - ドロップした[Asteroid]のZ座標を8にする
 - [Hierarchy]ビューの[Asteroid]を右クリックして[Duplicate]する。合計3つのAsteroidを作成
+- [Hierarchy]ビューの[Asteroid(1)]を開く
+- [prop_asteroid_01]を削除
 - [Project]ビューの[Models]から[prop_asteroid_02]をドラッグして、[Hierarchy]ビューの[Asteroid(1)]の子供としてドロップ
 - ドロップした[prop_asteroid_02]を選択して、[Inspector]ビューの[Transform]を[Reset]
-- 上記をAsteroid(2)に対しても同様に行う。ドロップするモデルは[prop_asteroid_03]
+- Asteroid(2)に対しても同様の操作をして、[prop_asteroid_03]にモデルを差し替える
 
 ## 当たり判定をフィットさせる
 - [Scene]ビューでAsteroidを表示して、Capsule ColliderのDirectionやRadius、Heightを調整する
 
 ## プレハブ化
 - 修正をした[Asteroid(1)]と[Asteroid(2)]を、[Project]ビューの[Prefabs]フォルダーにドラッグ＆ドロップ
+- 名前をそれぞれ、[Asteroid01][Asteroid02][Asteroid03]に変更する
+
 
 # Game Controllerに複数のプレハブを設定できるようにする
 
