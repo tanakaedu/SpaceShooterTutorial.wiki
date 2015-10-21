@@ -14,16 +14,34 @@
 - Asteroid(2)に対しても同様の操作をして、[prop_asteroid_03]にモデルを差し替える
 
 ## 当たり判定をフィットさせる
-- [Scene]ビューでAsteroidを表示して、Capsule ColliderのDirectionやRadius、Heightを調整する
+1. [Scene]ビューでAsteroidを表示して、Capsule ColliderのDirectionやRadius、Heightを調整する
 
 ## プレハブ化
-- 修正をした[Asteroid(1)]と[Asteroid(2)]を、[Project]ビューの[Prefabs]フォルダーにドラッグ＆ドロップ
+1. 修正をした[Asteroid(1)]と[Asteroid(2)]を、[Project]ビューの[Prefabs]フォルダーにドラッグ＆ドロップ
 - 名前をそれぞれ、[Asteroid01][Asteroid02][Asteroid03]に変更する
-
+- [Hierarchy]ビューに設定した作業用の3つのAsteroidは不要になったので削除する
 
 # Game Controllerに複数のプレハブを設定できるようにする
+現在、１つのアステロイドのみを生成するようになっている。複数の障害物を設定して、ランダムで出現するようにする。
+
+1. [Project]ビューの[Scripts]フォルダーを開いて、[GameController]をダブルクリックしてエディターで開く
+- 6行目付近のhazardの定義[public GameObject hazard;]を以下のように書き換えて、変数名をhazardsにして、配列にする
+```
+    public GameObject [] hazards;
+```
+- 33行目付近のfor文[for (int i = 0; i < hazardCount; i++)]を探して、繰り返しブロックの最初に以下のコードを追加する
+```
+                GameObject hazard = hazards[Random.Range(0, hazards.Length)];
+```
+- 以上でスクリプトの修正は完了。すべてを保存して、Unityに切り替える
+- [Hierarchy]ビューの[Game Controller]を選択
+- [Inspector]ビューの[Game Controller]スクリプトの[Hazards]欄を開く
+- [Size]に[3]を入力
+- 3つスロットが表れるので、[Project]ビューの[Prefabs]フォルダー内の[Asteroid01][Asteroid02][Asteroid03]を上から設定する
+以上で、完了。実行して3種類のアステロイドが発生すればOK。
 
 # 背景の作成(34'22)
+ここは省略。
 
 # 敵の作成
 ## ゲームオブジェクトの作成
@@ -56,4 +74,3 @@
 - [Project]ビューの[Prefabs]>[VFX]>[Explosions]から[explosion_enemy]をドラッグして、[Inpsector]ビューの[Destroy By Contact]コンポーネントの[Explosion]欄にドロップ
 
 以上ができたら、実行して敵を撃つと破壊できるようになる。
-
