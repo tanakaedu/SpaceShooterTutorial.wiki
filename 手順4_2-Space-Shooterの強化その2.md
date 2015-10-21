@@ -250,6 +250,7 @@ Unityでは画面の中心が0なので、画面の左側にいる時は右方�
 1. [Hierarchy]ビューから[Enemy Ship]をドラッグして、[Project]ビューの[Prefabs]フォルダーにドロップしてプレハブ化
 - [Hierarchy]ビューから[Enemy Ship]を削除
 - [Hierarchy]ビューから[Game Controller]を選択
-
+- [Project]ビューの[Prefabs]フォルダーから[Enemy Ship]をドラッグして、[Inspector]ビューの[Game Controller]スクリプトの[Hazards]欄にドロップ
+以上で敵がランダムで出現するようになるので実行して試してみよう。
 
 
